@@ -43,10 +43,10 @@ body { background: #050914; color: #e2e8f0; }
 #quemSou [class*="bg-gray-50"] { background-color: #f9fafb !important; }
 #quemSou [class*="bg-gray-100"] { background-color: #f3f4f6 !important; }
 #quemSou [class*="bg-gray-200"] { background-color: #e5e7eb !important; }
-#quemSou [class*="text-gray-900"], #quemSou [class*="text-gray-800"] { color: #1f2937 !important; }
-#quemSou [class*="text-gray-700"] { color: #374151 !important; }
-#quemSou [class*="text-gray-600"] { color: #4b5563 !important; }
-#quemSou [class*="text-gray-500"] { color: #6b7280 !important; }
+#quemSou [class*="text-gray-900"], #quemSou [class*="text-gray-800"] { color: #111827 !important; }
+#quemSou [class*="text-gray-700"], #quemSou [class*="text-gray-600"] { color: #374151 !important; }
+#quemSou [class*="text-gray-500"] { color: #4b5563 !important; }
+#quemSou [class~="text-primary"] { color: #8a641c !important; }
 #quemSou [class*="border-gray-100"] { border-color: #f3f4f6 !important; }
 #quemSou [class*="border-gray-200"] { border-color: #e5e7eb !important; }
 
