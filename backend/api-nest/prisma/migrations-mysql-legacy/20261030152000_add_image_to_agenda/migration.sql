@@ -1,0 +1,2 @@
+ALTER TABLE `agenda`
+ADD COLUMN `imagem` VARCHAR(500) NULL;
