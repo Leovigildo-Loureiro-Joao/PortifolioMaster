@@ -66,7 +66,7 @@ export const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
     <motion.div
       whileHover={{ y: -8 }}
       transition={{ type: "spring", stiffness: 200 }}
-      className="group card-project flex h-full w-full flex-col rounded-xl bg-white shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300"
+      className="group card-project flex h-full w-full flex-col overflow-hidden rounded-xl border border-slate-800 bg-[#0b1220] shadow-lg transition-all duration-300 hover:border-slate-700 hover:shadow-xl"
     >
       {/* Imagem com overlay e badge de tipo */}
       <figure className="h-52 overflow-hidden bg-slate-100 relative">
@@ -116,28 +116,28 @@ export const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
         <div className="flex items-start justify-between gap-2 mb-2">
           <h2 className="text-base font-bold text-primary sm:text-lg">{project.nome}</h2>
           {project.abertura && (
-            <div className="flex items-center gap-1 text-xs text-gray-400">
+            <div className="flex items-center gap-1 text-xs text-slate-500">
               <FiCalendar className="w-3 h-3" />
               <span>{formatDate(project.abertura)}</span>
             </div>
           )}
         </div>
         
-        <p className="line-clamp-2 text-sm text-gray-600 mb-3">{project.mini_desc}</p>
+        <p className="mb-3 line-clamp-2 text-sm text-slate-400">{project.mini_desc}</p>
         
         {/* Tecnologias principais (primeiras 3) - NOVO */}
         <div className="flex flex-wrap gap-2">
           {Array.isArray(project.tecno) && project.tecno.slice(0, 3).map((tech, index) => (
             <span 
               key={index}
-              className="flex items-center gap-1 rounded-full bg-gray-100 px-2 py-1 text-[0.7rem] text-gray-600 sm:text-xs"
+              className="flex items-center gap-1 rounded-full border border-slate-700 bg-slate-900 px-2 py-1 text-[0.7rem] text-slate-400 sm:text-xs"
             >
               <FiTag className="w-3 h-3" />
               {tech}
             </span>
           ))}
           {Array.isArray(project.tecno) && project.tecno.length > 3 && (
-            <span className="rounded-full bg-gray-100 px-2 py-1 text-[0.7rem] text-gray-500 sm:text-xs">
+            <span className="rounded-full border border-slate-700 bg-slate-900 px-2 py-1 text-[0.7rem] text-slate-500 sm:text-xs">
               +{project.tecno.length - 3}
             </span>
           )}
@@ -145,17 +145,18 @@ export const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
       </div>
 
       {/* Acções */}
-      <div className="flex w-full border-t border-gray-100 text-xs sm:text-sm">
+      <div className="flex w-full border-t border-slate-800 text-xs sm:text-sm">
         <button
           onClick={() => onSelect(project)}
           className="flex-1 h-10 text-white bg-primary hover:bg-primary_hover transition-all flex items-center justify-center gap-2"
         >
-          <span>Ver detalhes</span>
+          <span>Ver estudo de caso</span>
           <span className="text-base sm:text-lg">→</span>
         </button>
         <button
-          onClick={() => window.open(project.link, "_blank")}
-          className="flex-1 h-10 flex items-center justify-center gap-2 hover:bg-gray-50 transition-all border-l"
+          onClick={() => project.link && window.open(project.link, "_blank", "noopener,noreferrer")}
+          disabled={!project.link}
+          className="flex h-10 flex-1 items-center justify-center gap-2 border-l border-slate-800 transition-all hover:bg-slate-900 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <img src={gitSvg} className="w-4 h-4" alt="GitHub" />
           <span className="text-gray-600">Código</span>

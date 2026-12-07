@@ -1,107 +1,33 @@
-import { Typewriter } from "react-simple-typewriter";
-import inovation from "../../assets/images/Innovation.gif";
-import { professionalInfo } from "../../data/mySelf";
+import { FiArrowUpRight, FiCode, FiDatabase, FiLayers } from "react-icons/fi";
+import { useLanguage } from "../../i18n/LanguageContext";
 
 export const Home = () => {
-    // Função para rolagem suave
-    const scrollToSection = (sectionId: string) => {
-        const section = document.getElementById(sectionId);
-        section?.scrollIntoView({ behavior: "smooth" });
-    };
+  const { language } = useLanguage();
+  const en = language === "en";
+  const whatsapp = `https://wa.me/?text=${encodeURIComponent(en ? "Hi Leovigildo, I would like to discuss a project." : "Olá Leovigildo, gostaria de falar sobre um projecto.")}`;
+  const focus = ["React · TypeScript", "Java · Spring Boot", "PostgreSQL · APIs"];
 
-    return (
-        <section id="home" className="flex min-h-screen flex-col justify-center overflow-hidden px-4 pb-10 pt-28 sm:px-6 md:px-10 xl:px-20 xl:pb-0 xl:pt-32">
-            <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)] md:gap-10 xl:gap-14">
-                {/* Conteúdo principal */}
-                <div id="welcome" className="flex w-full min-w-0 flex-col gap-5 text-text_color leading-7">
-                    {/* Título mais direto e de impacto */}
-                    <div id="titulo">
-                        <h1 className="pb-2 text-[clamp(1.9rem,4.6vw,3.5rem)] font-bold leading-[1.08]">
-                            <span className="text-primary">{professionalInfo.role}</span>
-                            <br />
-                            focado em{" "}
-                            <span className="text-secondry">
-                                sistemas escaláveis
-                            </span>
-                        </h1>
-
-                        <h2 className="pb-2 text-[clamp(0.98rem,1.9vw,1.35rem)] text-text_color/80">
-                            Especializado em{" "}
-                            <span className="text-secondry font-bold">
-                                <Typewriter
-                                    words={[
-                                        "Spring Boot & React",
-                                        "Arquiteturas Offline-First",
-                                        "Aplicações Seguras",
-                                        "Sistemas Bem Estruturados"
-                                    ]}
-                                    loop={0}
-                                    cursor
-                                    cursorStyle="|"
-                                    typeSpeed={80}
-                                    deleteSpeed={50}
-                                    delaySpeed={2000}
-                                />
-                            </span>
-                        </h2>
-                    </div>
-
-                    {/* Descrição mais focada em valor/resultado */}
-                    <div id="text-div" className="flex flex-col gap-6">
-                        <p className="max-w-2xl text-[clamp(0.95rem,1.35vw,1.08rem)] leading-relaxed text-text_color/90">
-                            {professionalInfo.summary}
-                        </p>
-
-                        {/* Tech stack visual - NOVO */}
-                        <div className="mt-2 flex flex-wrap gap-2 sm:gap-3">
-                            {professionalInfo.technologies.map((tech) => (
-                                <span 
-                                    key={tech}
-                                    className="cursor-default rounded-full border border-primary/20 bg-white/5 px-3 py-2 text-[0.68rem] font-mono text-primary transition-all hover:bg-primary/10 sm:px-4 sm:text-[0.72rem] xl:text-xs"
-                                >
-                                    {tech}
-                                </span>
-                            ))}
-                        </div>
-
-                        {/* CTAs mais fortes - NOVO */}
-                        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                            <button
-                                onClick={() => scrollToSection("projecto")}
-                                className="rounded-boder_radius bg-primary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-all hover:bg-primary_hover sm:px-8"
-                            >
-                                Ver Projetos
-                            </button>
-                            <button
-                                onClick={() => scrollToSection("contacto")}
-                                className="rounded-boder_radius border-2 border-primary px-6 py-3 text-sm font-semibold text-primary transition-all hover:bg-primary/10 sm:px-8"
-                            >
-                                Contactar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Imagem mantida mas com ajuste */}
-                <figure className="mx-auto w-full max-w-[360px] animate-fadeIn md:mx-0 md:max-w-none">
-                    <img src={inovation} alt="Desenvolvimento de sistemas" className="h-auto w-full object-contain" />
-                </figure>
-            </div>
-
-            {/* NOVA SECÇÃO: Highlights / Proof */}
-            <div id="highlights" className="mt-12 grid grid-cols-2 gap-4 border-t border-white/10 pt-8 sm:mt-16 md:grid-cols-4">
-                {[
-                    { number: "5+", label: "Projetos Desenvolvidos" },
-                    { number: "Full-Stack", label: "React + Spring Boot" },
-                    { number: "Offline-First", label: "Arquiteturas Resilientes" },
-                    { number: "3+", label: "Anos de Aprendizagem e Desenvolvimento" }
-                ].map((item, index) => (
-                    <div key={index} className="text-center">
-                        <div className="text-[clamp(1.25rem,2.1vw,1.7rem)] font-bold text-primary">{item.number}</div>
-                        <div className="mt-1 text-[clamp(0.7rem,1vw,0.85rem)] text-text_color/70">{item.label}</div>
-                    </div>
-                ))}
-            </div>
-        </section>
-    );
+  return <section id="home" className="relative overflow-hidden px-5 pb-16 pt-32 sm:px-8 md:min-h-[88vh] md:px-12 md:pt-40">
+    <div className="pointer-events-none absolute -right-24 top-28 h-80 w-80 rounded-full bg-primary/10 blur-[100px]" />
+    <div className="relative mx-auto grid max-w-7xl items-center gap-14 md:grid-cols-[1.15fr_.85fr]">
+      <div>
+        <p className="mb-6 flex items-center gap-2 font-mono text-xs uppercase tracking-[.2em] text-primary"><span className="h-2 w-2 rounded-full bg-emerald-400" />{en ? "Independent software developer · Luanda, Angola" : "Programador independente · Luanda, Angola"}</p>
+        <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-slate-100 sm:text-6xl lg:text-7xl">{en ? <>I build software<br/>that <span className="text-primary">solves real problems.</span></> : <>Desenvolvo software<br/>que <span className="text-primary">resolve problemas reais.</span></>}</h1>
+        <p className="mt-7 max-w-2xl text-base leading-7 text-slate-400 sm:text-lg">{en ? "I design and build web applications, APIs and business systems — from the first idea to a reliable product." : "Desenho e desenvolvo aplicações web, APIs e sistemas de gestão — da primeira ideia a um produto fiável."}</p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={whatsapp} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300">{en ? "Discuss a project" : "Falar sobre um projecto"}<FiArrowUpRight /></a>
+          <a href="#projecto" className="rounded-lg border border-slate-700 px-6 py-3 text-center font-medium text-slate-200 transition hover:border-primary hover:text-primary">{en ? "Explore case studies" : "Explorar projectos"}</a>
+        </div>
+        <div className="mt-9 flex flex-wrap gap-2">{focus.map((tech) => <span key={tech} className="rounded-md border border-slate-800 bg-slate-900/70 px-3 py-1.5 font-mono text-xs text-slate-400">{tech}</span>)}</div>
+      </div>
+      <div className="relative hidden md:block">
+        <div className="rounded-2xl border border-slate-800 bg-[#0b1220] p-6 shadow-2xl shadow-black/40">
+          <div className="mb-8 flex items-center gap-2 border-b border-slate-800 pb-4"><span className="h-2.5 w-2.5 rounded-full bg-rose-400"/><span className="h-2.5 w-2.5 rounded-full bg-amber-300"/><span className="h-2.5 w-2.5 rounded-full bg-emerald-400"/><span className="ml-auto font-mono text-xs text-slate-600">solution.ts</span></div>
+          <div className="space-y-5 font-mono text-sm"><p className="text-slate-500">// {en ? "Turning a business need into software" : "A transformar uma necessidade em software"}</p><p><span className="text-violet-400">const</span> <span className="text-cyan-300">solution</span> = {'{'}</p><div className="space-y-4 pl-5"><p><span className="text-slate-400">frontend:</span> <span className="text-emerald-300">"React + TypeScript"</span>,</p><p><span className="text-slate-400">backend:</span> <span className="text-emerald-300">"Java + Spring Boot"</span>,</p><p><span className="text-slate-400">database:</span> <span className="text-emerald-300">"PostgreSQL"</span>,</p><p><span className="text-slate-400">focus:</span> <span className="text-amber-200">"reliable, maintainable"</span></p></div><p>{'}'}</p></div>
+          <div className="mt-8 grid grid-cols-3 gap-3 border-t border-slate-800 pt-5 text-center"><div><FiCode className="mx-auto mb-2 text-primary"/><span className="text-[10px] text-slate-500">{en ? "WEB APPS" : "APPS WEB"}</span></div><div><FiDatabase className="mx-auto mb-2 text-primary"/><span className="text-[10px] text-slate-500">APIs & DATA</span></div><div><FiLayers className="mx-auto mb-2 text-primary"/><span className="text-[10px] text-slate-500">{en ? "SYSTEMS" : "SISTEMAS"}</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div className="relative mx-auto mt-16 grid max-w-7xl grid-cols-2 gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:grid-cols-4"><span>Full-stack development</span><span>Business systems</span><span>Offline-first apps</span><span>Technical consulting</span></div>
+  </section>;
 };

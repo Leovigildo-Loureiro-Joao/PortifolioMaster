@@ -2,6 +2,7 @@
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
+import { useLanguage } from "../../i18n/LanguageContext";
 
 import { 
   FiMail, FiGithub, FiLinkedin, FiMapPin, 
@@ -9,6 +10,9 @@ import {
 } from "react-icons/fi";
 
 export const Contact = () => {
+  const { language } = useLanguage();
+  const en = language === "en";
+  const whatsappLink = `https://wa.me/?text=${encodeURIComponent(en ? "Hi Leovigildo, I would like a project quote." : "Olá Leovigildo, gostaria de solicitar um orçamento para um projecto.")}`;
   const form = useRef<HTMLFormElement | null>(null);
   const [formStatus, setFormStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [formData, setFormData] = useState({
@@ -65,9 +69,9 @@ const handleSubmit = async (e: React.FormEvent) => {
   };
 
   return (
-    <section id="contacto" className="relative overflow-hidden px-4 py-24 sm:px-6 md:px-10">
+    <section id="contacto" className="relative overflow-hidden border-t border-slate-800 bg-[#080d18] px-4 py-24 sm:px-6 md:px-10">
       {/* Background Elements */}
-      <div className="absolute inset-0 bg-gradient-to-b from-white via-gray-50 to-white"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-[#080d18] via-[#0b1220] to-[#080d18]"></div>
       <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondry"></div>
       
       <div className="max-w-6xl mx-auto relative z-10">
@@ -80,9 +84,9 @@ const handleSubmit = async (e: React.FormEvent) => {
         >
           <h2 className="mb-4 text-2xl font-bold md:text-3xl">
             <span className="text-primary">Vamos</span>{" "}
-            <span className="text-secondry">Trabalhar Juntos</span>
+            <span className="text-primary">construir a tua próxima solução</span>
           </h2>
-          <p className="mx-auto max-w-2xl text-gray-600">
+          <p className="mx-auto max-w-2xl text-slate-400">
             Estou disponível para freelas, colaborações e oportunidades desafiadoras.
             Manda uma mensagem e responderei o mais breve possível.
           </p>
@@ -97,15 +101,15 @@ const handleSubmit = async (e: React.FormEvent) => {
             className="space-y-6"
           >
             {/* Info Cards */}
-            <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
-              <h3 className="mb-4 flex items-center gap-2 text-base font-semibold text-gray-800 sm:text-lg">
+            <div className="rounded-xl border border-slate-800 bg-[#0b1220] p-6 shadow-lg">
+              <h3 className="mb-4 flex items-center gap-2 text-base font-semibold text-slate-100 sm:text-lg">
                 <FiMail className="text-primary" />
                 Contacto Directo
               </h3>
               <div className="space-y-3">
                 <a 
                   href="mailto:leovigildojao902@gmail.com"
-                  className="group flex items-center gap-3 break-all text-gray-600 transition-colors hover:text-primary sm:break-normal"
+                  className="group flex items-center gap-3 break-all text-slate-400 transition-colors hover:text-primary sm:break-normal"
                 >
                   <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                     <FiMail className="w-4 h-4 text-primary" />
@@ -117,7 +121,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                   href="https://github.com/Leovigildo-Loureiro-Joao"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-3 break-all text-gray-600 transition-colors hover:text-primary sm:break-normal"
+                  className="group flex items-center gap-3 break-all text-slate-400 transition-colors hover:text-primary sm:break-normal"
                 >
                   <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                     <FiGithub className="w-4 h-4 text-primary" />
@@ -129,7 +133,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                   href="https://linkedin.com/in/leovigildo-loureiro-joao"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-3 break-all text-gray-600 transition-colors hover:text-primary sm:break-normal"
+                  className="group flex items-center gap-3 break-all text-slate-400 transition-colors hover:text-primary sm:break-normal"
                 >
                   <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                     <FiLinkedin className="w-4 h-4 text-primary" />
@@ -140,12 +144,12 @@ const handleSubmit = async (e: React.FormEvent) => {
             </div>
 
             {/* Location Card */}
-            <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+            <div className="rounded-xl border border-slate-800 bg-[#0b1220] p-6 shadow-lg">
               <h3 className="mb-4 flex items-center gap-2 text-base font-semibold text-gray-800 sm:text-lg">
                 <FiMapPin className="text-primary" />
                 Localização
               </h3>
-              <p className="text-gray-600">
+              <p className="text-slate-400">
                 Luanda, Angola<br />
                 <span className="text-xs text-gray-400 sm:text-sm">Fuso horário: WAT (UTC+1)</span>
               </p>
@@ -156,7 +160,7 @@ const handleSubmit = async (e: React.FormEvent) => {
               <div className="flex items-center gap-3">
                 <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
                 <span className="text-xs font-medium text-gray-700 sm:text-sm">
-                  Disponível para novos projetos
+                  <a href={whatsappLink} target="_blank" rel="noreferrer" className="text-emerald-300 underline underline-offset-4">Pedir orçamento pelo WhatsApp</a>
                 </span>
               </div>
             </div>
@@ -167,9 +171,10 @@ const handleSubmit = async (e: React.FormEvent) => {
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="bg-white rounded-xl p-6 shadow-lg border border-gray-100"
+            className="rounded-xl border border-slate-800 bg-[#0b1220] p-6 shadow-lg"
           >
-            <h3 className="mb-6 text-base font-semibold text-gray-800 sm:text-lg">Envia uma mensagem</h3>
+            <h3 className="mb-2 text-base font-semibold text-slate-100 sm:text-lg">Solicitar orçamento</h3>
+            <p className="mb-6 text-sm text-slate-400">Descreve o desafio, as funcionalidades pretendidas e o prazo ideal.</p>
             
             <form ref={form} onSubmit={handleSubmit} className="space-y-4">
               <div>
@@ -183,7 +188,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-2 text-slate-100 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-primary/50"
                   placeholder="Teu nome"
                 />
               </div>
@@ -199,7 +204,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-2 text-slate-100 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-primary/50"
                   placeholder="teu@email.com"
                 />
               </div>
@@ -215,7 +220,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                   onChange={handleChange}
                   required
                   rows={4}
-                  className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none"
+                  className="w-full resize-none rounded-lg border border-slate-700 bg-slate-950 px-4 py-2 text-slate-100 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-primary/50"
                   placeholder="O que tens em mente?"
                 />
               </div>

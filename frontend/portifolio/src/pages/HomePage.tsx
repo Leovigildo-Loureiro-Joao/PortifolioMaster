@@ -7,6 +7,7 @@ import { MySelf } from "../components/MySelf";
 import { Skills } from "../components/Skills";
 import { Contact } from "../components/UI/Contact";
 import { Footer } from "../components/UI/footer";
+import { Services } from "../components/Services";
 
 export const HomePage = () => {
   const location = useLocation();
@@ -26,6 +27,7 @@ export const HomePage = () => {
     <div className="overflow-x-hidden">
       <Header />
       <Home />
+      <Services />
       <Projects />
       <MySelf />
       <Skills />

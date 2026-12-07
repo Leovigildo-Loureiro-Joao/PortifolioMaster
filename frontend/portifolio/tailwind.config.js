@@ -8,14 +8,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        dark: '#121214',
-        light: '#E1E1E6',
-        primary: '#00C9C5',
-        primary_hover: '#00c9c69b',
-        secondry: '#FC5485',
-        secondry_hover: '#fc548490',
+        dark: '#080d18',
+        light: '#e2e8f0',
+        primary: '#22d3ee',
+        primary_hover: '#67e8f9',
+        secondry: '#818cf8',
+        secondry_hover: '#a5b4fc',
         custom_color: '#242752',
-        text_color: '#707070',
+        text_color: '#94a3b8',
       },
       fontFamily: {
         sans: ['Roboto', 'sans-serif'],
