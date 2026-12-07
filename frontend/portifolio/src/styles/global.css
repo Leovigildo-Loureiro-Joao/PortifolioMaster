@@ -10,6 +10,29 @@ html {
 
 body { background: #050914; color: #e2e8f0; }
 
+/* Keep every legacy section and card in the same dark palette. */
+[class*="bg-white"],
+[class*="bg-gray-50"],
+[class*="bg-gray-100"],
+[class*="bg-gray-200"] {
+  background-color: #09111f !important;
+}
+
+[class*="from-white"] {
+  --tw-gradient-from: #050914 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(5 9 20 / 0%) !important;
+}
+
+[class*="via-gray-50"] {
+  --tw-gradient-via: #09111f var(--tw-gradient-via-position) !important;
+}
+
+[class*="text-gray-900"], [class*="text-gray-800"] { color: #e2e8f0 !important; }
+[class*="text-gray-700"] { color: #cbd5e1 !important; }
+[class*="text-gray-600"] { color: #94a3b8 !important; }
+[class*="text-gray-500"] { color: #64748b !important; }
+[class*="border-gray-100"], [class*="border-gray-200"] { border-color: #1e293b !important; }
+
 .animate-pulse-slow {
   animation: pulse-slow 2.5s infinite ease-in-out;
 }
