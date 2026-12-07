@@ -22,7 +22,7 @@ export const ProjectFilters = ({ filter, setFilter }: ProjectFiltersProps) => {
           onClick={() => setFilter(id)}
           className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium transition-all sm:px-6 sm:py-3 sm:text-sm ${
             filter === id
-              ? "bg-primary text-white shadow-lg shadow-primary/30 scale-105"
+              ? "bg-primary text-slate-950 shadow-lg shadow-primary/20 scale-105"
               : "border border-slate-700 bg-slate-900 text-slate-400 hover:border-slate-500 hover:text-slate-200"
           }`}
         >

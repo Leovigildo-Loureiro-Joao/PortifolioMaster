@@ -4,11 +4,11 @@
 
 html {
   scroll-behavior: smooth;
-  background: #080d18;
+  background: #050914;
   color-scheme: dark;
 }
 
-body { background: #080d18; color: #e2e8f0; }
+body { background: #050914; color: #e2e8f0; }
 
 .animate-pulse-slow {
   animation: pulse-slow 2.5s infinite ease-in-out;

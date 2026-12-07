@@ -8,12 +8,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        dark: '#080d18',
+        dark: '#050914',
         light: '#e2e8f0',
-        primary: '#22d3ee',
-        primary_hover: '#67e8f9',
-        secondry: '#818cf8',
-        secondry_hover: '#a5b4fc',
+        primary: '#d6ad60',
+        primary_hover: '#e7c77f',
+        secondry: '#23395b',
+        secondry_hover: '#314b70',
         custom_color: '#242752',
         text_color: '#94a3b8',
       },

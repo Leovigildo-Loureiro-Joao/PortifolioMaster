@@ -66,7 +66,7 @@ export const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
     <motion.div
       whileHover={{ y: -8 }}
       transition={{ type: "spring", stiffness: 200 }}
-      className="group card-project flex h-full w-full flex-col overflow-hidden rounded-xl border border-slate-800 bg-[#0b1220] shadow-lg transition-all duration-300 hover:border-slate-700 hover:shadow-xl"
+      className="group card-project flex h-full w-full flex-col overflow-hidden rounded-xl border border-slate-800 bg-[#09111f] shadow-lg transition-all duration-300 hover:border-slate-700 hover:shadow-xl"
     >
       {/* Imagem com overlay e badge de tipo */}
       <figure className="h-52 overflow-hidden bg-slate-100 relative">
@@ -148,7 +148,7 @@ export const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
       <div className="flex w-full border-t border-slate-800 text-xs sm:text-sm">
         <button
           onClick={() => onSelect(project)}
-          className="flex-1 h-10 text-white bg-primary hover:bg-primary_hover transition-all flex items-center justify-center gap-2"
+          className="flex h-10 flex-1 items-center justify-center gap-2 bg-primary text-slate-950 transition-all hover:bg-primary_hover"
         >
           <span>Ver estudo de caso</span>
           <span className="text-base sm:text-lg">→</span>
@@ -165,3 +165,4 @@ export const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
     </motion.div>
   );
 };
+

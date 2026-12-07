@@ -69,9 +69,9 @@ const handleSubmit = async (e: React.FormEvent) => {
   };
 
   return (
-    <section id="contacto" className="relative overflow-hidden border-t border-slate-800 bg-[#080d18] px-4 py-24 sm:px-6 md:px-10">
+    <section id="contacto" className="relative overflow-hidden border-t border-slate-800 bg-[#050914] px-4 py-24 sm:px-6 md:px-10">
       {/* Background Elements */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#080d18] via-[#0b1220] to-[#080d18]"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-[#050914] via-[#09111f] to-[#050914]"></div>
       <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondry"></div>
       
       <div className="max-w-6xl mx-auto relative z-10">
@@ -101,7 +101,7 @@ const handleSubmit = async (e: React.FormEvent) => {
             className="space-y-6"
           >
             {/* Info Cards */}
-            <div className="rounded-xl border border-slate-800 bg-[#0b1220] p-6 shadow-lg">
+            <div className="rounded-xl border border-slate-800 bg-[#09111f] p-6 shadow-lg">
               <h3 className="mb-4 flex items-center gap-2 text-base font-semibold text-slate-100 sm:text-lg">
                 <FiMail className="text-primary" />
                 Contacto Directo
@@ -144,7 +144,7 @@ const handleSubmit = async (e: React.FormEvent) => {
             </div>
 
             {/* Location Card */}
-            <div className="rounded-xl border border-slate-800 bg-[#0b1220] p-6 shadow-lg">
+            <div className="rounded-xl border border-slate-800 bg-[#09111f] p-6 shadow-lg">
               <h3 className="mb-4 flex items-center gap-2 text-base font-semibold text-gray-800 sm:text-lg">
                 <FiMapPin className="text-primary" />
                 Localização
@@ -171,7 +171,7 @@ const handleSubmit = async (e: React.FormEvent) => {
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="rounded-xl border border-slate-800 bg-[#0b1220] p-6 shadow-lg"
+            className="rounded-xl border border-slate-800 bg-[#09111f] p-6 shadow-lg"
           >
             <h3 className="mb-2 text-base font-semibold text-slate-100 sm:text-lg">Solicitar orçamento</h3>
             <p className="mb-6 text-sm text-slate-400">Descreve o desafio, as funcionalidades pretendidas e o prazo ideal.</p>
@@ -228,7 +228,7 @@ const handleSubmit = async (e: React.FormEvent) => {
               <button
                 type="submit"
                 disabled={formStatus === "sending"}
-                className="w-full px-6 py-3 bg-gradient-to-r from-primary to-secondry text-white rounded-lg font-semibold hover:opacity-90 transition-all disabled:opacity-50 flex items-center justify-center gap-2 group"
+                className="group flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-slate-950 transition-all hover:bg-primary_hover disabled:opacity-50"
               >
                 {formStatus === "idle" && (
                   <>
@@ -262,3 +262,4 @@ const handleSubmit = async (e: React.FormEvent) => {
     </section>
   );
 };
+

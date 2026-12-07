@@ -35,7 +35,7 @@ export const Projects = () => {
   };
 
   return (
-    <section id="projecto" className="relative bg-[#080d18] px-4 py-20 sm:px-6 md:px-10 lg:px-12">
+    <section id="projecto" className="relative bg-[#050914] px-4 py-20 sm:px-6 md:px-10 lg:px-12">
       <div className="section-title flex w-full max-w-xs flex-col sm:px-4 md:px-10 lg:px-20">
         <p className="mb-2 font-mono text-xs uppercase tracking-[.2em] text-primary">{en ? "Selected work" : "Trabalho seleccionado"}</p>
         <h1 className="text-3xl font-bold text-slate-100 sm:text-4xl">{en ? "Case studies" : "Projectos em destaque"}</h1>
@@ -70,3 +70,4 @@ export const Projects = () => {
     </section>
   );
 };
+
