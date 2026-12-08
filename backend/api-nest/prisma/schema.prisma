@@ -8,260 +8,324 @@ datasource db {
   provider = "postgresql"
 }
 
-model Project {
-  id        String  @id @default(uuid())
-  img       String?
-  url       String?
-  nome      String?
-  link      String?
-  mini_desc String? @db.VarChar(255)
-  desc      String? @map("descricao") @db.Text
-  obje      String? @db.Text
-  lance     String? @db.Text
-  abertura  String?
-  type      String?
-  tecno     Json?   @db.JsonB
 
-  @@map("projects")
+enum Locale {
+  PT
+  EN
 }
 
-model Category {
-  id         String    @id @default(uuid())
-  name       String    @unique
-  slug       String    @unique
-  articles   Post[]
-  created_at DateTime  @default(now())
-  updated_at DateTime  @default(now()) @updatedAt
-
-  @@map("categories")
+enum AdminRole {
+  OWNER
+  EDITOR
 }
 
-model Post {
-  id           String    @id @default(uuid())
-  title        String
-  slug         String    @unique
-  excerpt      String?   @db.Text
-  content      String    @db.Text
-  capa_url     String?   @db.VarChar(500)
-  published_at DateTime?
-  created_at   DateTime  @default(now())
-  updated_at   DateTime  @default(now()) @updatedAt
-  category_id  String?
-  category     Category? @relation(fields: [category_id], references: [id], onDelete: SetNull)
-
-  @@map("posts")
+enum ProjectType {
+  WEB
+  MOBILE
+  DESKTOP
+  BACKEND
+  OTHER
 }
 
-model Profile {
-  id               String   @id @default(uuid())
-  tagline          String?
-  title            String?
-  quote            String?  @db.Text
-  bio              String?  @db.Text
-  bio_description  String?  @db.Text
-  location         String?
-  experience_years Int?
-  /// Foto principal mostrada no Hero do site
-  photo_url        String?  @db.VarChar(500)
-  created_at       DateTime @default(now())
-  updated_at       DateTime @default(now()) @updatedAt
-
-  @@map("profile")
+enum ProjectStatus {
+  IDEA
+  IN_PROGRESS
+  TESTING
+  PAUSED
+  COMPLETED
+  LIVE
 }
 
-model Skills {
-  id               String   @id @default(uuid())
-  name             String
-  percentage       Float?
-  created_at       DateTime @default(now())
-  updated_at       DateTime @default(now()) @updatedAt
-
-  @@map("skills")
-}
-
-model Episode {
-  id            String    @id @default(uuid())
-  title         String
-  description   String?   @db.Text
-  duration      Int?
-  published_at  DateTime?
-  capa          String?   @db.VarChar(500)
-  thumbnail_url String?   @db.VarChar(500)
-  external_link String?   @db.VarChar(500)
-  created_at    DateTime  @default(now())
-  updated_at    DateTime  @default(now()) @updatedAt
-
-  @@map("episodes")
-}
-
-model News {
-  id            String    @id @default(uuid())
-  title         String
-  source_name   String?
-  description   String?   @db.Text
-  published_at  DateTime?
-  thumbnail_url String?   @db.VarChar(500)
-  capa          String?   @db.VarChar(500)
-  external_link String?   @db.VarChar(500)
-  category      String?
-  created_at    DateTime  @default(now())
-  updated_at    DateTime  @default(now()) @updatedAt
-
-  @@map("news")
-}
-
-model CareerHistory {
-  id          String   @id @default(uuid())
-  role        String
-  company     String?
-  period      String?
-  description String?  @db.Text
-  created_at  DateTime @default(now())
-  updated_at  DateTime @default(now()) @updatedAt
-
-  @@map("career_history")
-}
-
-model SocialLink {
-  id          String   @id @default(uuid())
-  platform    String   @unique
-  profile_url String   @unique @db.VarChar(500)
-  icon_name   String?  
-  created_at  DateTime @default(now())
-  updated_at  DateTime @default(now()) @updatedAt
-
-  @@map("social_media")
+enum QuoteStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  PROPOSAL_SENT
+  WON
+  LOST
+  ARCHIVED
 }
 
 model AdminUser {
-  id          String   @id @default(uuid())
-  email       String   @unique
-  name        String?
-  role        String  
-  password    String?
-  google_id   String?  @unique
-  created_at  DateTime @default(now())
-  updated_at  DateTime @default(now()) @updatedAt
-  saced_token SavedToken[]
-  progress OnboardingProgress[] @relation("OnboardingProgressUser")
-  submitted_content_changes ContentChange[] @relation("ContentChangeSubmitter")
-  reviewed_content_changes ContentChange[] @relation("ContentChangeReviewer")
-  active      Boolean  @default(false)
-  @@map("admin_users")
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         AdminRole @default(EDITOR)
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 }
 
-model ContentChange {
-  id                 String    @id @default(uuid())
-  resource           String
-  operation          String
-  target_id          String?
-  payload            Json
-  submitted_by       String
-  submitter          AdminUser @relation("ContentChangeSubmitter", fields: [submitted_by], references: [id], onDelete: Restrict)
-  submitted_at       DateTime  @default(now())
-  target_updated_at  DateTime?
-  status             String    @default("pending")
-  reviewed_by        String?
-  reviewer           AdminUser? @relation("ContentChangeReviewer", fields: [reviewed_by], references: [id], onDelete: SetNull)
-  reviewed_at        DateTime?
-  review_note        String?   @db.Text
-
-  @@index([status, submitted_at])
-  @@index([target_id, status])
-  @@map("content_changes")
+/// Global portfolio identity and contact details. Keep one active row.
+model SiteSettings {
+  id             String   @id @default(cuid())
+  siteName       String   @default("Leovigildo Loureiro Joao")
+  profileImage   String?
+  logoImage      String?
+  email          String?
+  whatsappNumber String?
+  location       String?
+  timezone       String?  @default("Africa/Luanda")
+  isAvailable    Boolean  @default(true)
+  defaultLocale  Locale   @default(PT)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  translations   SiteTranslation[]
+  socialLinks    SocialLink[]
 }
 
-model SavedToken {
-  id        String    @id @default(uuid()) 
-  user_id   String
-  user      AdminUser @relation(fields: [user_id], references: [id], onDelete: Cascade)
-  expiresAt DateTime
-  token     String    @db.Text 
-  purpose   String    
-  usedAt    DateTime? 
-  attempts  Int       @default(0)
-  
-  @@index([user_id, purpose])
-  @@map("saved_tokens")
+model SiteTranslation {
+  id             String       @id @default(cuid())
+  siteSettingsId String
+  locale         Locale
+  role           String?
+  headline       String?
+  introduction   String?
+  about          String?
+  availability   String?
+  seoTitle       String?
+  seoDescription String?
+  siteSettings   SiteSettings @relation(fields: [siteSettingsId], references: [id], onDelete: Cascade)
 
+  @@unique([siteSettingsId, locale])
 }
 
-/// Fotos que acompanham o scroll (slot 0 = principal; 1-5 = secções)
-model GalleryPhoto {
-  id         String   @id @default(uuid())
-  slot       Int      @unique
-  image_url  String   @db.VarChar(500)
-  position   String?  @db.VarChar(50)
-  created_at DateTime @default(now())
-  updated_at DateTime @default(now()) @updatedAt
+model SocialLink {
+  id             String       @id @default(cuid())
+  siteSettingsId String
+  label          String
+  platform       String
+  url            String
+  icon           String?
+  sortOrder      Int          @default(0)
+  isVisible      Boolean      @default(true)
+  siteSettings   SiteSettings @relation(fields: [siteSettingsId], references: [id], onDelete: Cascade)
 
-  @@map("gallery_photos")
+  @@index([siteSettingsId, sortOrder])
 }
 
-model Agenda {
-  id        String   @id @default(uuid())
-  data      DateTime
-  evento    String
-  tipo      String
-  descricao String   @db.Text
-  local     String
-  status    String
-  link      String   @db.VarChar(500)
-  imagem    String?  @db.VarChar(500)
-  created_at DateTime @default(now())
-  updated_at DateTime @default(now()) @updatedAt
+model Project {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  type        ProjectType   @default(WEB)
+  status      ProjectStatus @default(IN_PROGRESS)
+  coverImage  String?
+  liveUrl     String?
+  sourceUrl   String?
+  startedAt   DateTime?
+  completedAt DateTime?
+  isFeatured  Boolean       @default(false)
+  isPublished Boolean       @default(false)
+  sortOrder   Int           @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  translations ProjectTranslation[]
+  technologies ProjectTechnology[]
+  media        ProjectMedia[]
 
-  @@map("agenda")
+  @@index([isPublished, isFeatured, sortOrder])
+  @@index([type, status])
 }
 
+/// Localized project card and case-study content.
+model ProjectTranslation {
+  id            String   @id @default(cuid())
+  projectId     String
+  locale        Locale
+  name          String
+  tagline       String?
+  shortDescription String?
+  overview      String?
+  challenge     String?
+  solution      String?
+  outcome       String?
+  role          String?
+  project       Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
 
-enum OnboardingStatus {
-  IN_PROGRESS
-  COMPLETED
-  DISMISSED
+  @@unique([projectId, locale])
 }
 
-model OnboardingTour {
-  id          String                @id @default(uuid())
-  key         String
-  version     String
+model ProjectMedia {
+  id        String   @id @default(cuid())
+  projectId String
+  url       String
+  altText   String?
+  sortOrder Int      @default(0)
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, sortOrder])
+}
+
+model Technology {
+  id          String              @id @default(cuid())
+  name        String              @unique
+  icon        String?
+  projects    ProjectTechnology[]
+  skills      Skill[]
+}
+
+model ProjectTechnology {
+  projectId    String
+  technologyId String
+  sortOrder    Int        @default(0)
+  project      Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  technology   Technology @relation(fields: [technologyId], references: [id], onDelete: Cascade)
+
+  @@id([projectId, technologyId])
+  @@index([projectId, sortOrder])
+}
+
+model Service {
+  id          String              @id @default(cuid())
+  icon        String?
+  isActive    Boolean             @default(true)
+  sortOrder   Int                 @default(0)
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  translations ServiceTranslation[]
+  quoteServices QuoteService[]
+
+  @@index([isActive, sortOrder])
+}
+
+model ServiceTranslation {
+  id          String   @id @default(cuid())
+  serviceId   String
+  locale      Locale
   title       String
   description String
-  isActive    Boolean               @default(true)
-  steps       OnboardingStep[]
-  progress    OnboardingProgress[]  @relation("OnboardingProgressTour")
-  createdAt   DateTime              @default(now())
+  service     Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
 
-  @@unique([key, version])
+  @@unique([serviceId, locale])
 }
 
-model OnboardingStep {
-  id          String         @id @default(uuid())
-  tourId      String
-  key         String
-  order       Int
-  target      String
-  title       String
-  description String
-  side        String?
-  config      Json?
-  tour        OnboardingTour @relation(fields: [tourId], references: [id], onDelete: Cascade)
-
-  @@unique([tourId, key])
-  @@unique([tourId, order])
+model SkillCategory {
+  id          String                    @id @default(cuid())
+  icon        String?
+  sortOrder   Int                       @default(0)
+  isVisible   Boolean                   @default(true)
+  translations SkillCategoryTranslation[]
+  skills      Skill[]
 }
 
-model OnboardingProgress {
-  id             String         @id @default(uuid())
-  userId         String
-  tourId         String
-  currentStepKey String?
-  status         OnboardingStatus @default(IN_PROGRESS)
-  startedAt      DateTime       @default(now())
-  completedAt    DateTime?
-  updatedAt      DateTime       @updatedAt
-  user           AdminUser      @relation("OnboardingProgressUser", fields: [userId], references: [id], onDelete: Cascade)
-  tour           OnboardingTour @relation("OnboardingProgressTour", fields: [tourId], references: [id], onDelete: Cascade)
+model SkillCategoryTranslation {
+  id              String        @id @default(cuid())
+  skillCategoryId String
+  locale          Locale
+  name            String
+  skillCategory   SkillCategory @relation(fields: [skillCategoryId], references: [id], onDelete: Cascade)
 
-  @@unique([userId, tourId])
+  @@unique([skillCategoryId, locale])
+}
+
+model Skill {
+  id              String        @id @default(cuid())
+  name            String
+  level           Int?
+  icon            String?
+  sortOrder       Int           @default(0)
+  isVisible       Boolean       @default(true)
+  skillCategoryId String
+  technologyId    String?
+  skillCategory   SkillCategory @relation(fields: [skillCategoryId], references: [id], onDelete: Cascade)
+  technology      Technology?   @relation(fields: [technologyId], references: [id], onDelete: SetNull)
+
+  @@unique([skillCategoryId, name])
+  @@index([skillCategoryId, sortOrder])
+}
+
+model AboutHighlight {
+  id          String   @id @default(cuid())
+  sortOrder   Int      @default(0)
+  isVisible   Boolean  @default(true)
+  translations AboutHighlightTranslation[]
+}
+
+/// Optional editable content cards for the about/strengths section.
+model AboutHighlightTranslation {
+  id                String         @id @default(cuid())
+  aboutHighlightId  String
+  locale            Locale
+  title             String
+  description       String
+  highlight         String?
+  aboutHighlight    AboutHighlight @relation(fields: [aboutHighlightId], references: [id], onDelete: Cascade)
+
+  @@unique([aboutHighlightId, locale])
+}
+
+model Experience {
+  id          String                 @id @default(cuid())
+  kind        String                 @default("WORK")
+  organization String?
+  startedAt   DateTime?
+  endedAt     DateTime?
+  isCurrent   Boolean                @default(false)
+  sortOrder   Int                    @default(0)
+  isVisible   Boolean                @default(true)
+  translations ExperienceTranslation[]
+
+  @@index([isVisible, sortOrder])
+}
+
+model ExperienceTranslation {
+  id           String     @id @default(cuid())
+  experienceId String
+  locale       Locale
+  title        String
+  description  String?
+  experience   Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+
+  @@unique([experienceId, locale])
+}
+
+model ImpactMetric {
+  id          String                   @id @default(cuid())
+  value       String
+  icon        String?
+  sortOrder   Int                      @default(0)
+  isVisible   Boolean                  @default(true)
+  translations ImpactMetricTranslation[]
+}
+
+model ImpactMetricTranslation {
+  id            String       @id @default(cuid())
+  impactMetricId String
+  locale        Locale
+  label         String
+  impactMetric  ImpactMetric @relation(fields: [impactMetricId], references: [id], onDelete: Cascade)
+
+  @@unique([impactMetricId, locale])
+}
+
+model QuoteRequest {
+  id             String       @id @default(cuid())
+  name           String
+  email          String
+  phone          String?
+  company        String?
+  message        String       @db.Text
+  budget         String?
+  desiredStartAt DateTime?
+  locale         Locale       @default(PT)
+  status         QuoteStatus  @default(NEW)
+  source         String?      @default("WEBSITE")
+  internalNotes  String?      @db.Text
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  services       QuoteService[]
+
+  @@index([status, createdAt])
+  @@index([email])
+}
+
+model QuoteService {
+  quoteRequestId String
+  serviceId      String
+  quoteRequest   QuoteRequest @relation(fields: [quoteRequestId], references: [id], onDelete: Cascade)
+  service        Service      @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+
+  @@id([quoteRequestId, serviceId])
 }
